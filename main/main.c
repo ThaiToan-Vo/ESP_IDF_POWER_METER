@@ -14,8 +14,14 @@ const char *TAG = "SPI_MAIN";
 
 void app_main(void)
 {
-    Ex_ISR_Init();
     spi_bus_init();
+    app_task_read_data_init();
+    app_task_process_data_init();    
+    
+    app_task_oled_init();
+    Ex_ISR_Init();
+    
+    
    
     // Validate device handles
     if (!spi_v || !spi_i) 
@@ -28,10 +34,9 @@ void app_main(void)
     // vTaskDelay(pdMS_TO_TICKS(500));
     // ESP_LOGI(TAG, "Starting measurement loop...\n");
 
-    app_task_read_data_init();
-    app_task_process_data_init();
-    app_task_oled_init();
+    
    
+    
 }
      
 
