@@ -9,7 +9,7 @@
 #define PROCESS_H
 #define FRAME_SAMPLES   50
 //#define FRAME_BYTES     (1 + FRAME_SAMPLES * 2)
-#define AVG_FRAMES      4
+#define AVG_FRAMES      1
 #define ADC_MAX   4095.0f  // 16-bit từ STM
 #define VREF      3.3f
 #define ADC_TO_VOLT_SCALE (3.3f / 4095.0f)  // Chuyển ADC sang Volt

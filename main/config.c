@@ -47,7 +47,7 @@ void spi_bus_init(void)
         ESP_LOGI(TAG, "Add device V failed: %d\n", ret);
         return;
     }
-    ESP_LOGI(TAG, "Add device V success: %d, handle=%p\n", ret, (void*)spi_v);
+    //ESP_LOGI(TAG, "Add device V success: %d, handle=%p\n", ret, (void*)spi_v);
    
     devcfg.spics_io_num = 14; // STM current
     ret = spi_bus_add_device(VSPI_HOST, &devcfg, &spi_i);
@@ -56,7 +56,7 @@ void spi_bus_init(void)
         ESP_LOGI(TAG, "Add device I failed: %d\n", ret);
         return;
     }
-    ESP_LOGI(TAG, "Add device I success: %d, handle=%p\n", ret, (void*)spi_i);
+    //ESP_LOGI(TAG, "Add device I success: %d, handle=%p\n", ret, (void*)spi_i);
 }
 
 

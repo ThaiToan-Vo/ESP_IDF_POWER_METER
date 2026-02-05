@@ -42,6 +42,7 @@ void task_read_data(void *pvParameters)
                 if (v_idx < FRAME_SAMPLES) 
                 {
                     v_buf_raw[v_idx] = sample_v;
+                    //ESP_LOGI(TAG, "Read V sample: %d at idx=%d", sample_v, v_idx);
                     v_idx++;
                 }
             }
@@ -52,6 +53,7 @@ void task_read_data(void *pvParameters)
                 if (i_idx < FRAME_SAMPLES) 
                 {
                     i_buf_raw[i_idx] = sample_i;
+                    ESP_LOGI(TAG, "Read I sample: %d at idx=%d", sample_i, i_idx);
                     i_idx++;
                 }
             }
@@ -61,6 +63,7 @@ void task_read_data(void *pvParameters)
             {
                 
                 memcpy(frame.v_buf, v_buf_raw, sizeof(v_buf_raw));
+                //ESP_LOGI(TAG, "V buffer: %d", v_buf_raw[0]);
                 memcpy(frame.i_buf, i_buf_raw, sizeof(i_buf_raw));
                 
                 xQueueSend(frame_queue, &frame, portMAX_DELAY);
@@ -68,6 +71,9 @@ void task_read_data(void *pvParameters)
                 v_idx = 0;
                 i_idx = 0;
             }
+
+            //UBaseType_t watermark = uxTaskGetStackHighWaterMark(NULL);
+            //ESP_LOGI(TAG, "Read Data Task Watermark: %u bytes", watermark);
             
         }
     }
@@ -75,10 +81,8 @@ void task_read_data(void *pvParameters)
 
 void app_task_read_data_init()
 {
-    // Queue phải được tạo TRƯỚC khi task chạy
-    // Đảm bảo app_task_process_data_init() được gọi TRƯỚC
     if (frame_queue == NULL) {
-        frame_queue = xQueueCreate(2, sizeof(frame_data_t));
+        frame_queue = xQueueCreate(6, sizeof(frame_data_t));
         if (frame_queue == NULL) {
             ESP_LOGE(TAG, "Failed to create frame_queue!");
             return;

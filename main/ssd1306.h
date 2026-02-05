@@ -21,6 +21,8 @@ typedef enum
     SSD1306_BOTTOM_TO_TOP
 } ssd1306_wise_t;
 
+void ssd1306_clear_buffer(void);
+// ========================================//
 /**
  * @brief Structure for an SSD1306 page segment.
  *
