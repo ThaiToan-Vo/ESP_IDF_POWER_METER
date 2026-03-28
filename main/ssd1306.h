@@ -8,7 +8,7 @@
 
 #define SSD1306_TAG "SSD1306"
 
-#define I2C_SSD1306_TIMEOUT_MS 1000
+#define I2C_SSD1306_TIMEOUT_MS 200
 
 /**
  * @brief Enumeration for SSD1306 display orientation.

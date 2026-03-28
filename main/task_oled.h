@@ -1,7 +1,9 @@
-#include "freertos/queue.h"
 
 #ifndef TASK_OLED_H
 #define TASK_OLED_H
+
+#include "freertos/queue.h"
+
 
 
 

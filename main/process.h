@@ -1,3 +1,6 @@
+#ifndef PROCESS_H
+#define PROCESS_H
+
 #include <stdio.h>
 #include <math.h>
 #include <string.h>
@@ -5,11 +8,10 @@
 #include "esp_log.h"
 #include "driver/gpio.h"
 
-#ifndef PROCESS_H
-#define PROCESS_H
+
 #define FRAME_SAMPLES   50
 //#define FRAME_BYTES     (1 + FRAME_SAMPLES * 2)
-#define AVG_FRAMES      1
+#define AVG_FRAMES      5
 #define ADC_MAX   4095.0f  // 16-bit từ STM
 #define VREF      3.3f
 #define ADC_TO_VOLT_SCALE (3.3f / 4095.0f)  // Chuyển ADC sang Volt
@@ -61,6 +63,11 @@ frame_i_t process_i_frame(uint16_t *i_buf);
 
 typedef struct {
     float p;      // công suất tác dụng (W)
+    float irms;  // dong điện RMS
+    float vrms;  // điện áp RMS
+    float pf;   // hệ số công suất (power factor)
+    float apparent_power; // công suất biểu kiến (VA)
+
 } frame_p_t;
 
 frame_p_t process_p_frame(uint16_t *v_buf, uint16_t *i_buf);

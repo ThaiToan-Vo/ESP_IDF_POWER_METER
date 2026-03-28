@@ -1,11 +1,12 @@
+#ifndef CONFIG_H
+#define CONFIG_H
 
 #include "driver/spi_master.h"
 #include "esp_log.h"
 #include "driver/gpio.h"
 
 
-#ifndef CONFIG_H
-#define CONFIG_H
+
 
 extern spi_device_handle_t spi_v;
 extern spi_device_handle_t spi_i;

@@ -42,7 +42,7 @@ void task_read_data(void *pvParameters)
                 if (v_idx < FRAME_SAMPLES) 
                 {
                     v_buf_raw[v_idx] = sample_v;
-                    //ESP_LOGI(TAG, "Read V sample: %d at idx=%d", sample_v, v_idx);
+                    ESP_LOGI(TAG, "Read V sample: %d at idx=%d", sample_v, v_idx);
                     v_idx++;
                 }
             }

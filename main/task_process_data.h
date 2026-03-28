@@ -28,6 +28,7 @@
     float v;
     float i;
     float p;
+    float pf;
     } oled_data_t;
 
     void app_task_process_data_init();

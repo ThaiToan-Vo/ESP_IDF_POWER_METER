@@ -31,11 +31,12 @@ int   i_cnt = 0;
 float p_acc = 0.0f;
 int   p_cnt = 0 ;
 
+float pf_acc = 0.0f;
 // Biến lưu giá trị mới nhất
 float v_latest;
 float i_latest;
 float p_latest;
-
+float pf_latest;
 void task_process_data(void *pvParameters)
 {
     frame_data_t frame;
@@ -48,22 +49,25 @@ void task_process_data(void *pvParameters)
             // Copy dữ liệu vào 2 buffer: 1 cho RMS, 1 cho Power
             
             memcpy(v_buf, frame.v_buf, sizeof(v_buf));
-            memcpy(vp_buf, frame.v_buf, sizeof(vp_buf));
+            //memcpy(vp_buf, frame.v_buf, sizeof(vp_buf));
             memcpy(i_buf, frame.i_buf, sizeof(i_buf));
-            memcpy(ip_buf, frame.i_buf, sizeof(ip_buf));
+            //memcpy(ip_buf, frame.i_buf, sizeof(ip_buf));
             
         // ===== Process voltage =====
-        frame_v_t v = process_v_frame(v_buf);
-        v_acc += v.vrms;
+        // frame_v_t v = process_v_frame(v_buf);
+        // v_acc += v.vrms;
 
-        // ===== Process current =====
-        frame_i_t i = process_i_frame(i_buf);
-        i_acc += i.irms;
+        // // ===== Process current =====
+        // frame_i_t i = process_i_frame(i_buf);
+        // i_acc += i.irms;
+        // ESP_LOGI(TAG, "Current: %.2f A, Offset: %.2f", i.irms, i.mean);
 
         // ===== Process power =====
-        frame_p_t p = process_p_frame(vp_buf, ip_buf);
+        frame_p_t p = process_p_frame(v_buf, i_buf);
         p_acc += p.p;
-
+        v_acc += p.vrms;
+        i_acc += p.irms;
+        pf_acc += p.pf;
         v_cnt++;
 
         // ===== Khi đủ AVG_FRAMES =====
@@ -72,16 +76,19 @@ void task_process_data(void *pvParameters)
             v_latest = v_acc / AVG_FRAMES;
             i_latest = i_acc / AVG_FRAMES;
             p_latest = p_acc / AVG_FRAMES;
+            pf_latest = pf_acc / AVG_FRAMES;
             //ESP_LOGI(TAG, "AVG over %d frames - V: %.2f V, I: %.2f A, P: %.2f W", AVG_FRAMES, v_latest, i_latest, p_latest);
             v_acc = 0.0f;
             i_acc = 0.0f;
             p_acc = 0.0f;
+            pf_acc = 0.0f;
             v_cnt = 0;
             // ===== Gửi snapshot ổn định cho OLED =====
             oled_data_t d = {
                 .v = v_latest,
                 .i = i_latest,
-                .p = p_latest
+                .p = p_latest,
+                .pf = pf_latest
             };
                 xQueueOverwrite(oled_queue, &d);
             }

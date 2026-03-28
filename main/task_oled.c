@@ -29,9 +29,10 @@ void task_oled( void *pvParameters)
             snprintf(buf, sizeof(buf), "P: %.2f", d.p);
             ssd1306_print_str(28, 32, buf, false);
 
-            ssd1306_print_str(28,47,"Power Meter", false);
+            snprintf(buf, sizeof(buf), "PF: %.2f", d.pf);
+            ssd1306_print_str(28, 47, buf, false);
             ssd1306_display();
-            vTaskDelay(pdMS_TO_TICKS(1000));
+            vTaskDelay(pdMS_TO_TICKS(500));
         }
     }
 }
