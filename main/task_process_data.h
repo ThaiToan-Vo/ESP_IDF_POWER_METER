@@ -2,6 +2,9 @@
 #ifndef TASK_PROCESS_DATA_H
 #define TASK_PROCESS_DATA_H
 
+    extern TaskHandle_t task_process_handle;
+
+
    // variables for avarge voltage
     extern float v_acc;
     extern int   v_cnt;
@@ -20,6 +23,13 @@
     extern float v_latest;
     extern float i_latest;
     extern float p_latest;
+
+    typedef struct {
+    float v;
+    float i;
+    float p;
+    float pf;
+    } oled_data_t;
 
     void app_task_process_data_init();
     

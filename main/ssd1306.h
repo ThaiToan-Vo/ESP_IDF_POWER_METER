@@ -8,7 +8,7 @@
 
 #define SSD1306_TAG "SSD1306"
 
-#define I2C_SSD1306_TIMEOUT_MS 1000
+#define I2C_SSD1306_TIMEOUT_MS 200
 
 /**
  * @brief Enumeration for SSD1306 display orientation.
@@ -21,6 +21,8 @@ typedef enum
     SSD1306_BOTTOM_TO_TOP
 } ssd1306_wise_t;
 
+void ssd1306_clear_buffer(void);
+// ========================================//
 /**
  * @brief Structure for an SSD1306 page segment.
  *
